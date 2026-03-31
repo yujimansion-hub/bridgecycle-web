@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>次の店主へ | BRIDGE CYCLE — 空き店舗承継で夢の開業を</title>
+<meta name="description" content="閉まる前の店舗を引き継ぎ、初期費用を最大50%削減。自治体連携・伴走支援のBRIDGE CYCLEが、あなたの開業を実現します。まずは無料GATE診断から。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;400;700&family=Shippori+Mincho+B1:wght@400;500;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════
+   DESIGN TOKENS
+════════════════════════════════════════ */
+:root {
+  --navy:     #0D1B2A;
+  --navy-mid: #152336;
+  --navy-lt:  #1E3350;
+  --gold:     #C9A84C;
+  --gold-lt:  #E2C47A;
+  --gold-dim: #8A7040;
+  --cream:    #F7F2E8;
+  --cream-dk: #EDE6D4;
+  --smoke:    #C8BEAA;
+  --warm:     #7A6A52;
+  --white:    #FFFFFF;
+  --green:    #2D6A4F;
+  --red:      #B85C38;
+  --trans-fast: 0.2s ease;
+  --trans-mid:  0.35s ease;
+}
+
+/* ════════════════════════════════════════
+   RESET & BASE
+════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--cream);
+  color: var(--navy);
+  font-family: 'Noto Serif JP', serif;
+  overflow-x: hidden;
+  line-height: 1.85;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--cream-dk); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+/* ════════════════════════════════════════
+   NAV
+════════════════════════════════════════ */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 48px;
+  background: rgba(247,242,232,0.95);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(201,168,76,0.18);
+  transition: box-shadow var(--trans-mid);
+}
+#nav.scrolled { box-shadow: 0 4px 30px rgba(13,27,42,0.08); }
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem; font-weight: 400; letter-spacing: 0.28em;
+  color: var(--navy); text-decoration: none; text-transform: uppercase;
+}
+.nav-logo em { color: var(--gold); font-style: normal; }
+.nav-links { display: flex; gap: 28px; align-items: center; }
+.nav-links a {
+  font-size: 0.72rem; letter-spacing: 0.12em;
+  color: var(--warm); text-decoration: none; transition: color var(--trans-fast);
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  font-size: 0.72rem; letter-spacing: 0.18em;
+  background: var(--navy); color: var(--gold) !important;
+  padding: 10px 22px; border: none;
+  transition: background var(--trans-fast) !important;
+}
+.nav-cta:hover { background: var(--gold) !important; color: var(--navy) !important; }
+.nav-ham { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; }
+.nav-ham span { display: block; width: 24px; height: 1.5px; background: var(--navy); transition: all var(--trans-fast); }
+.mobile-menu {
+  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--cream); z-index: 290; flex-direction: column;
+  justify-content: center; align-items: center; gap: 36px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 1.3rem; color: var(--navy); text-decoration: none;
+  letter-spacing: 0.15em; padding: 8px 0;
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+}
+.mobile-menu-close {
+  position: absolute; top: 24px; right: 28px;
+  font-size: 1.8rem; cursor: pointer; color: var(--navy); background: none; border: none;
+}
+
+/* ════════════════════════════════════════
+   HERO
+════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 55% 45%;
+  position: relative; overflow: hidden;
+}
+.hero-left {
+  background: var(--navy);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 130px 72px 80px 72px; position: relative; overflow: hidden;
+}
+.hero-left::before {
+  content: '';
+  position: absolute; width: 600px; height: 600px; border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.1);
+  top: -150px; right: -220px; pointer-events: none;
+}
+.hero-left::after {
+  content: '';
+  position: absolute; width: 320px; height: 320px; border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.07);
+  bottom: 40px; left: -100px; pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.7rem; letter-spacing: 0.42em;
+  color: var(--gold); text-transform: uppercase;
+  margin-bottom: 30px;
+  display: flex; align-items: center; gap: 16px;
+  animation: fadeUp 0.8s ease both;
+}
+.hero-eyebrow::before { content: ''; display: block; width: 36px; height: 1px; background: var(--gold-dim); }
+.hero-title {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: clamp(2.6rem, 4.5vw, 4rem);
+  font-weight: 800; line-height: 1.22; color: var(--cream);
+  margin-bottom: 28px;
+  animation: fadeUp 0.8s 0.1s ease both;
+}
+.hero-title em {
+  display: block; font-style: normal; color: var(--gold);
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+  font-weight: 300; letter-spacing: 0.12em; margin-bottom: 10px;
+}
+.hero-sub {
+  font-size: 0.88rem; color: var(--smoke); line-height: 2.1; max-width: 360px;
+  animation: fadeUp 0.8s 0.18s ease both;
+}
+.hero-btns {
+  display: flex; gap: 14px; margin-top: 44px; flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.28s ease both;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--gold); color: var(--navy);
+  font-size: 0.82rem; letter-spacing: 0.18em;
+  padding: 16px 32px; text-decoration: none;
+  font-weight: 700; transition: all var(--trans-fast);
+  white-space: nowrap;
+}
+.btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid rgba(201,168,76,0.4); color: var(--smoke);
+  font-size: 0.78rem; letter-spacing: 0.15em;
+  padding: 16px 28px; text-decoration: none;
+  transition: all var(--trans-fast);
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-right {
+  background: var(--cream-dk);
+  display: flex; align-items: center; justify-content: center;
+  padding: 120px 52px 80px;
+}
+.hero-card {
+  background: var(--white);
+  border: 1px solid rgba(13,27,42,0.07);
+  padding: 40px; width: 100%;
+  box-shadow: 0 20px 60px rgba(13,27,42,0.07);
+  position: relative;
+  animation: fadeUp 0.9s 0.3s ease both;
+}
+.hero-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-dim));
+}
+.hero-card-tag {
+  font-size: 0.62rem; letter-spacing: 0.32em; color: var(--gold);
+  text-transform: uppercase; margin-bottom: 18px;
+  font-family: 'Cormorant Garamond', serif;
+}
+.hero-card-body {
+  font-size: 0.9rem; color: var(--navy); line-height: 2;
+  margin-bottom: 28px;
+}
+.hero-card-body strong { color: var(--gold-dim); font-weight: 700; }
+.hero-metrics {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 18px; padding-top: 24px; border-top: 1px solid var(--cream-dk);
+}
+.metric { text-align: center; }
+.metric-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 300; color: var(--navy); line-height: 1;
+  display: block;
+}
+.metric-n small { font-size: 1rem; }
+.metric-l { font-size: 0.62rem; color: var(--warm); letter-spacing: 0.08em; display: block; margin-top: 4px; }
+
+/* ════════════════════════════════════════
+   STRIP
+════════════════════════════════════════ */
+.strip {
+  background: var(--navy); padding: 26px 0;
+  display: flex; justify-content: center; align-items: center;
+  gap: 52px; flex-wrap: wrap; overflow: hidden;
+}
+.strip-phrase {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 0.82rem; color: var(--smoke); letter-spacing: 0.22em;
+  white-space: nowrap; display: flex; align-items: center; gap: 18px;
+}
+.strip-phrase::before { content: '◆'; color: var(--gold); font-size: 0.46rem; }
+
+/* ════════════════════════════════════════
+   SECTION UTILITY
+════════════════════════════════════════ */
+section { position: relative; }
+.sec { max-width: 1100px; margin: 0 auto; padding: 100px 48px; }
+.sec-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.66rem; letter-spacing: 0.42em;
+  color: var(--gold); text-transform: uppercase;
+  margin-bottom: 14px; display: flex; align-items: center; gap: 14px;
+}
+.sec-label::after { content: ''; flex: 1; max-width: 50px; height: 1px; background: var(--gold-dim); }
+.sec-h2 {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  font-weight: 700; line-height: 1.4; color: var(--navy); margin-bottom: 16px;
+}
+.sec-lead { font-size: 0.9rem; color: var(--warm); max-width: 520px; line-height: 2.1; }
+
+/* ════════════════════════════════════════
+   PAIN
+════════════════════════════════════════ */
+#pain { background: var(--white); }
+.pain-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  margin-top: 56px; border: 1px solid rgba(13,27,42,0.07);
+}
+.pain-item {
+  padding: 38px 44px;
+  border-right: 1px solid rgba(13,27,42,0.06);
+  border-bottom: 1px solid rgba(13,27,42,0.06);
+  transition: background var(--trans-fast);
+}
+.pain-item:hover { background: var(--cream); }
+.pain-item:nth-child(even) { border-right: none; }
+.pain-item:nth-child(3), .pain-item:nth-child(4) { border-bottom: none; }
+.pain-icon { font-size: 1.7rem; margin-bottom: 14px; display: block; }
+.pain-title {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 8px;
+}
+.pain-desc { font-size: 0.82rem; color: var(--warm); line-height: 1.95; }
+.pain-quote {
+  margin-top: 48px; padding: 36px 48px;
+  background: var(--navy); position: relative; overflow: hidden;
+}
+.pain-quote::before {
+  content: '"'; font-family: 'Cormorant Garamond', serif;
+  font-size: 10rem; color: rgba(201,168,76,0.07);
+  position: absolute; top: -30px; left: 14px; line-height: 1; pointer-events: none;
+}
+.pain-quote blockquote {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 1.3rem; font-weight: 500; color: var(--cream);
+  line-height: 1.85; position: relative; z-index: 1;
+}
+.pain-quote blockquote span { color: var(--gold); }
+
+/* ════════════════════════════════════════
+   SOLUTION
+════════════════════════════════════════ */
+#solution { background: var(--cream); }
+.sol-layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 72px; align-items: start; margin-top: 56px;
+}
+.sol-text p { font-size: 0.88rem; color: var(--warm); line-height: 2.15; margin-bottom: 18px; }
+.sol-highlights { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+.hl-item {
+  display: flex; gap: 18px; align-items: flex-start;
+  padding: 18px 22px; background: var(--white);
+  border-left: 3px solid var(--gold);
+  box-shadow: 0 2px 16px rgba(13,27,42,0.04);
+  transition: transform var(--trans-fast), box-shadow var(--trans-fast);
+}
+.hl-item:hover { transform: translateX(4px); box-shadow: 0 6px 28px rgba(13,27,42,0.08); }
+.hl-icon { font-size: 1.3rem; flex-shrink: 0; }
+.hl-title { font-family: 'Shippori Mincho B1', serif; font-size: 0.92rem; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+.hl-desc { font-size: 0.78rem; color: var(--warm); line-height: 1.85; }
+
+.cost-card {
+  background: var(--white); border: 1px solid rgba(13,27,42,0.07);
+  padding: 36px; box-shadow: 0 16px 50px rgba(13,27,42,0.06);
+  position: sticky; top: 110px;
+}
+.cost-card-title {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 0.88rem; font-weight: 700; color: var(--navy);
+  text-align: center; margin-bottom: 24px;
+}
+.cost-bar-wrap { margin-bottom: 18px; }
+.cost-lbl { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--warm); margin-bottom: 7px; }
+.cost-lbl strong { color: var(--navy); }
+.cost-track { height: 9px; background: var(--cream-dk); border-radius: 2px; overflow: hidden; }
+.cost-fill { height: 100%; border-radius: 2px; width: 0; transition: width 1.6s cubic-bezier(0.25,1,0.5,1); }
+.cost-fill.normal { background: rgba(13,27,42,0.25); }
+.cost-fill.bridge { background: var(--gold); }
+.cost-saving {
+  margin-top: 24px; padding: 18px;
+  background: var(--navy); text-align: center;
+}
+.cost-saving-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem; color: var(--gold); font-weight: 300; line-height: 1; display: block;
+}
+.cost-saving-l { font-size: 0.7rem; color: var(--smoke); letter-spacing: 0.12em; display: block; margin-top: 5px; }
+.cost-note { font-size: 0.65rem; color: var(--warm); text-align: center; margin-top: 12px; line-height: 1.8; }
+
+/* ════════════════════════════════════════
+   FLOW
+════════════════════════════════════════ */
+#flow { background: var(--navy); }
+#flow .sec-h2 { color: var(--cream); }
+#flow .sec-lead { color: var(--smoke); }
+.flow-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 2px;
+  margin-top: 56px; background: rgba(255,255,255,0.04);
+}
+.flow-cell {
+  background: var(--navy-mid); padding: 32px 28px;
+  border: 1px solid rgba(255,255,255,0.04);
+  transition: background var(--trans-fast);
+  position: relative;
+}
+.flow-cell:hover { background: var(--navy-lt); }
+.flow-cell-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; color: rgba(201,168,76,0.25);
+  font-weight: 300; line-height: 1; display: block; margin-bottom: 16px;
+}
+.flow-cell-title {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 0.95rem; font-weight: 700; color: var(--cream); margin-bottom: 10px;
+}
+.flow-cell-desc { font-size: 0.78rem; color: var(--smoke); line-height: 1.9; }
+.flow-tag-pill {
+  display: inline-block; margin-top: 14px;
+  font-size: 0.6rem; letter-spacing: 0.2em; color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.3); padding: 3px 10px;
+}
+.flow-bottom { margin-top: 2px; background: rgba(201,168,76,0.06); padding: 32px 36px; grid-column: 1/-1; border: 1px solid rgba(255,255,255,0.04); }
+.flow-bottom-inner { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+.flow-bottom .flow-cell-title { font-size: 0.88rem; }
+.flow-bottom .flow-cell-desc { font-size: 0.76rem; }
+
+/* ════════════════════════════════════════
+   GATE DIAGNOSTIC QUIZ
+════════════════════════════════════════ */
+#gate { background: var(--cream-dk); }
+
+/* Quiz wrapper */
+.quiz-wrap { margin-top: 56px; }
+
+/* Progress */
+.quiz-progress {
+  display: flex; gap: 6px; margin-bottom: 32px;
+}
+.quiz-progress-bar {
+  flex: 1; height: 3px; background: rgba(13,27,42,0.1); border-radius: 2px;
+  transition: background 0.4s;
+}
+.quiz-progress-bar.done { background: var(--gold); }
+.quiz-progress-bar.active { background: var(--gold-dim); }
+
+/* Axis header */
+.quiz-axis {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.68rem; letter-spacing: 0.38em;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 10px;
+}
+.quiz-question {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 1.15rem; font-weight: 700; color: var(--navy);
+  line-height: 1.6; margin-bottom: 28px;
+}
+
+/* Options */
+.quiz-options { display: flex; flex-direction: column; gap: 12px; }
+.quiz-option {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 18px 22px; background: var(--white);
+  border: 1.5px solid rgba(13,27,42,0.1);
+  cursor: pointer; transition: all var(--trans-fast);
+  font-size: 0.88rem; color: var(--navy); line-height: 1.7;
+  text-align: left; width: 100%;
+  font-family: 'Noto Serif JP', serif;
+}
+.quiz-option:hover { border-color: var(--gold); background: var(--cream); }
+.quiz-option.selected { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+.quiz-option-letter {
+  flex-shrink: 0; width: 26px; height: 26px;
+  border: 1.5px solid var(--gold-dim);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif; font-size: 0.85rem; color: var(--gold);
+  transition: all var(--trans-fast);
+}
+.quiz-option.selected .quiz-option-letter { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+
+/* Navigation */
+.quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; }
+.quiz-count { font-size: 0.72rem; color: var(--warm); letter-spacing: 0.1em; }
+.btn-quiz-next {
+  background: var(--navy); color: var(--gold);
+  font-size: 0.78rem; letter-spacing: 0.2em;
+  padding: 14px 32px; border: none; cursor: pointer;
+  font-family: 'Noto Serif JP', serif;
+  transition: background var(--trans-fast);
+  opacity: 0.4; pointer-events: none;
+}
+.btn-quiz-next.ready { opacity: 1; pointer-events: all; }
+.btn-quiz-next.ready:hover { background: var(--gold); color: var(--navy); }
+
+/* Results */
+.quiz-result { display: none; }
+.quiz-result.show { display: block; }
+.result-header { text-align: center; padding: 40px 0 32px; }
+.result-score-big {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem; font-weight: 300; color: var(--navy); line-height: 1;
+  display: block; margin-bottom: 8px;
+}
+.result-score-big small { font-size: 2rem; color: var(--warm); }
+.result-rank {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 1.4rem; font-weight: 700; display: inline-block;
+  padding: 6px 24px; margin-bottom: 14px;
+}
+.result-comment { font-size: 0.88rem; color: var(--warm); line-height: 2; max-width: 520px; margin: 0 auto; }
+
+/* Radar / axis bars */
+.result-axes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 36px 0; }
+.result-axis-item { }
+.result-axis-label { font-size: 0.78rem; color: var(--navy); margin-bottom: 6px; display: flex; justify-content: space-between; }
+.result-axis-label span { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; }
+.result-axis-track { height: 6px; background: var(--cream-dk); border-radius: 2px; overflow: hidden; }
+.result-axis-fill { height: 100%; background: var(--gold); border-radius: 2px; transition: width 1s ease; }
+
+.result-cta {
+  background: var(--navy); padding: 36px 40px; text-align: center; margin-top: 16px;
+}
+.result-cta-h {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 1.2rem; font-weight: 700; color: var(--cream); margin-bottom: 10px;
+}
+.result-cta-sub { font-size: 0.82rem; color: var(--smoke); line-height: 1.9; margin-bottom: 24px; }
+.btn-result { display: inline-block; background: var(--gold); color: var(--navy); font-size: 0.82rem; letter-spacing: 0.18em; padding: 16px 36px; text-decoration: none; font-weight: 700; cursor: pointer; border: none; font-family: 'Noto Serif JP', serif; transition: background var(--trans-fast); }
+.btn-result:hover { background: var(--gold-lt); }
+
+/* ════════════════════════════════════════
+   CONTACT FORM
+════════════════════════════════════════ */
+#contact { background: var(--white); }
+.contact-layout {
+  display: grid; grid-template-columns: 1fr 1.4fr;
+  gap: 72px; margin-top: 56px; align-items: start;
+}
+.contact-info { }
+.contact-info-h {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 16px;
+}
+.contact-info-body { font-size: 0.85rem; color: var(--warm); line-height: 2.1; margin-bottom: 28px; }
+.contact-promises { display: flex; flex-direction: column; gap: 12px; }
+.promise-item { display: flex; align-items: flex-start; gap: 12px; }
+.promise-icon { font-size: 1rem; flex-shrink: 0; }
+.promise-text { font-size: 0.8rem; color: var(--warm); line-height: 1.8; }
+.promise-text strong { color: var(--navy); }
+
+/* Form */
+.contact-form-wrap {
+  background: var(--cream); padding: 44px 40px;
+  border: 1px solid rgba(13,27,42,0.07);
+}
+.form-group { margin-bottom: 22px; }
+.form-label {
+  display: block; font-size: 0.72rem; letter-spacing: 0.12em;
+  color: var(--navy); margin-bottom: 8px; font-weight: 700;
+}
+.form-label .req {
+  color: var(--gold); margin-left: 6px; font-size: 0.65rem;
+}
+.form-input, .form-select, .form-textarea {
+  width: 100%; padding: 13px 16px;
+  border: 1.5px solid rgba(13,27,42,0.14);
+  background: var(--white); color: var(--navy);
+  font-size: 0.88rem; font-family: 'Noto Serif JP', serif;
+  transition: border-color var(--trans-fast), box-shadow var(--trans-fast);
+  outline: none; appearance: none;
+  border-radius: 0;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+}
+.form-textarea { min-height: 120px; resize: vertical; }
+.form-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A7040' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* Hidden field for GATE score */
+#gateScoreField { display: none; }
+
+.form-privacy {
+  font-size: 0.72rem; color: var(--warm); line-height: 1.8; margin-bottom: 22px;
+}
+.form-privacy a { color: var(--gold-dim); text-decoration: underline; }
+
+.btn-submit {
+  width: 100%; background: var(--navy); color: var(--gold);
+  font-size: 0.85rem; letter-spacing: 0.22em;
+  padding: 18px; border: none; cursor: pointer;
+  font-family: 'Noto Serif JP', serif; font-weight: 700;
+  transition: background var(--trans-fast);
+  position: relative;
+}
+.btn-submit:hover { background: var(--gold); color: var(--navy); }
+.btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.form-success {
+  display: none; text-align: center; padding: 40px;
+}
+.form-success.show { display: block; }
+.form-success-icon { font-size: 3rem; display: block; margin-bottom: 16px; }
+.form-success-h {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 10px;
+}
+.form-success-body { font-size: 0.85rem; color: var(--warm); line-height: 2; }
+
+.form-error-msg { font-size: 0.72rem; color: var(--red); margin-top: 6px; display: none; }
+.form-input.error, .form-select.error, .form-textarea.error { border-color: var(--red); }
+
+/* ════════════════════════════════════════
+   TRUST
+════════════════════════════════════════ */
+#trust { background: var(--cream-dk); }
+.trust-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 2px; margin-top: 52px; background: rgba(13,27,42,0.07);
+}
+.trust-cell {
+  background: var(--cream-dk); padding: 44px 32px; text-align: center;
+  transition: background var(--trans-fast);
+}
+.trust-cell:hover { background: var(--cream); }
+.trust-cell-icon { font-size: 2rem; display: block; margin-bottom: 16px; }
+.trust-cell-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem; font-weight: 300; color: var(--navy); line-height: 1; display: block; margin-bottom: 6px;
+}
+.trust-cell-n small { font-size: 1.1rem; }
+.trust-cell-l { font-size: 0.82rem; color: var(--warm); line-height: 1.75; }
+.trust-badge {
+  margin-top: 36px; padding: 28px 36px;
+  background: var(--white); border: 1px solid rgba(13,27,42,0.07);
+  display: flex; align-items: center; gap: 24px;
+}
+.trust-badge-icon { font-size: 2.2rem; flex-shrink: 0; }
+.trust-badge-title {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 5px;
+}
+.trust-badge-desc { font-size: 0.8rem; color: var(--warm); line-height: 1.85; }
+
+/* ════════════════════════════════════════
+   FINAL CTA
+════════════════════════════════════════ */
+#final-cta {
+  background: var(--navy); position: relative; overflow: hidden;
+}
+#final-cta::before {
+  content: ''; position: absolute;
+  width: 700px; height: 700px; border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.08);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+}
+#final-cta::after {
+  content: ''; position: absolute;
+  width: 420px; height: 420px; border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.12);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+}
+.final-inner {
+  max-width: 680px; margin: 0 auto; padding: 110px 48px;
+  text-align: center; position: relative; z-index: 1;
+}
+.final-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.72rem; letter-spacing: 0.42em; color: var(--gold); text-transform: uppercase; margin-bottom: 22px;
+}
+.final-h {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: clamp(1.9rem, 3.8vw, 3rem); font-weight: 700; color: var(--cream); line-height: 1.4; margin-bottom: 14px;
+}
+.final-h span { color: var(--gold); }
+.final-body { font-size: 0.86rem; color: var(--smoke); line-height: 2.1; margin-bottom: 44px; }
+.final-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-final-p {
+  display: inline-block; background: var(--gold); color: var(--navy);
+  font-size: 0.88rem; letter-spacing: 0.2em; padding: 18px 44px;
+  text-decoration: none; font-weight: 700; font-family: 'Noto Serif JP', serif;
+  transition: all var(--trans-fast);
+}
+.btn-final-p:hover { background: var(--gold-lt); transform: translateY(-2px); }
+.btn-final-s {
+  display: inline-block; border: 1px solid rgba(201,168,76,0.4); color: var(--smoke);
+  font-size: 0.84rem; letter-spacing: 0.15em; padding: 18px 34px;
+  text-decoration: none; transition: all var(--trans-fast);
+}
+.btn-final-s:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════ */
+footer {
+  background: #070E17; padding: 36px 48px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px;
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.9rem; letter-spacing: 0.28em; color: var(--smoke); text-decoration: none; text-transform: uppercase;
+}
+.footer-logo em { color: var(--gold); font-style: normal; }
+.footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+.footer-links a { font-size: 0.65rem; color: rgba(200,190,170,0.45); text-decoration: none; letter-spacing: 0.1em; transition: color var(--trans-fast); }
+.footer-links a:hover { color: var(--gold); }
+.footer-copy { font-size: 0.62rem; color: rgba(200,190,170,0.3); letter-spacing: 0.08em; }
+
+/* ════════════════════════════════════════
+   ANIMATIONS
+════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.vis { opacity: 1; transform: none; }
+.reveal.d1 { transition-delay: 0.1s; }
+.reveal.d2 { transition-delay: 0.2s; }
+.reveal.d3 { transition-delay: 0.3s; }
+.reveal.d4 { transition-delay: 0.4s; }
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════ */
+@media (max-width: 960px) {
+  #nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .nav-ham { display: flex; }
+
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 110px 28px 56px; }
+  .hero-right { padding: 48px 28px 64px; }
+
+  .sec { padding: 72px 24px; }
+
+  .pain-grid { grid-template-columns: 1fr; }
+  .pain-item { border-right: none !important; }
+  .pain-item:nth-child(3) { border-bottom: 1px solid rgba(13,27,42,0.06) !important; }
+  .pain-item:nth-child(4) { border-bottom: none !important; }
+
+  .sol-layout { grid-template-columns: 1fr; gap: 40px; }
+  .cost-card { position: static; }
+
+  .flow-grid { grid-template-columns: 1fr 1fr; }
+  .flow-bottom .flow-bottom-inner { grid-template-columns: 1fr; gap: 16px; }
+
+  .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+  .form-row { grid-template-columns: 1fr; }
+
+  .trust-grid { grid-template-columns: 1fr; }
+
+  .hero-btns { flex-direction: column; gap: 12px; }
+  .final-btns { flex-direction: column; align-items: center; }
+  footer { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+  .strip { gap: 24px; }
+
+  .result-axes { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .flow-grid { grid-template-columns: 1fr; }
+  .hero-metrics { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">Bridge<em>Cycle</em></a>
+  <div class="nav-links">
+    <a href="#pain">こんな方へ</a>
+    <a href="#solution">仕組み</a>
+    <a href="#flow">ステップ</a>
+    <a href="#gate">GATE診断</a>
+    <a href="#contact">お問い合わせ</a>
+    <a href="https://www.bridgecycleco.com/" target="_blank" rel="noopener" class="nav-cta">公式HPへ</a>
+  </div>
+  <div class="nav-ham" id="ham" onclick="toggleMenu()" aria-label="メニュー">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══ MOBILE MENU ══ -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" onclick="toggleMenu()">✕</button>
+  <a href="#pain"     onclick="toggleMenu()">こんな方へ</a>
+  <a href="#solution" onclick="toggleMenu()">仕組み</a>
+  <a href="#flow"     onclick="toggleMenu()">ステップ</a>
+  <a href="#gate"     onclick="toggleMenu()">GATE診断</a>
+  <a href="#contact"  onclick="toggleMenu()">お問い合わせ</a>
+  <a href="https://www.bridgecycleco.com/" target="_blank" rel="noopener">公式HP</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">For Founders</p>
+      <h1 class="hero-title">
+        <em>あなたが、</em>
+        次の店主です。
+      </h1>
+      <p class="hero-sub">
+        閉まる前の店舗を引き継ぎ、初期費用を最大50%削減。<br>
+        自治体が後押しする安心の仕組みと、<br>
+        7ステップの伴走支援で夢の開業を実現します。
+      </p>
+      <div class="hero-btns">
+        <a href="#gate" class="btn-primary">無料GATE診断を受ける →</a>
+        <a href="#solution" class="btn-ghost">仕組みを見る</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <p class="hero-card-tag">Bridge Cycle — 承継開業の新しい形</p>
+        <p class="hero-card-body">
+          スケルトンから始める開業では、<strong>内装・設備だけで数百万円</strong>が消えます。<br><br>
+          BRIDGE CYCLEは「閉まる前に動く」。既存の厨房・内装・什器を引き継ぎ、コストを抑えた安定開業を実現します。
+        </p>
+        <div class="hero-metrics">
+          <div class="metric">
+            <span class="metric-n">50<small>%</small></span>
+            <span class="metric-l">初期費用削減の目安</span>
+          </div>
+          <div class="metric">
+            <span class="metric-n">7</span>
+            <span class="metric-l">ステップの伴走支援</span>
+          </div>
+          <div class="metric">
+            <span class="metric-n">0</span>
+            <span class="metric-l">仲介手数料</span>
+          </div>
+          <div class="metric">
+            <span class="metric-n">20<small>年</small></span>
+            <span class="metric-l">中小企業支援の実績</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STRIP ══ -->
+<div class="strip">
+  <p class="strip-phrase">閉まる前に動く</p>
+  <p class="strip-phrase">自治体の信用を最初の一歩に</p>
+  <p class="strip-phrase">次の灯りを、ともしに行く</p>
+</div>
+
+<!-- ══ PAIN ══ -->
+<section id="pain">
+  <div class="sec">
+    <p class="sec-label reveal">こんな方へ</p>
+    <h2 class="sec-h2 reveal">「やりたい」を阻む、4つの壁</h2>
+    <p class="sec-lead reveal">開業への意欲はある。でも一歩が踏み出せない。その理由は明確です。</p>
+    <div class="pain-grid">
+      <div class="pain-item reveal">
+        <span class="pain-icon">💰</span>
+        <p class="pain-title">初期費用が重すぎる</p>
+        <p class="pain-desc">スケルトン物件への内装工事、厨房設備の新規調達——開業前から数百万円の壁が夢を遠ざけます。融資を受けても返済不安がつきまとう。</p>
+      </div>
+      <div class="pain-item reveal d1">
+        <span class="pain-icon">🔍</span>
+        <p class="pain-title">良い物件が見つからない</p>
+        <p class="pain-desc">理想の立地・業種に合う物件はすぐ埋まる。いつ出るかもわからない物件を待ち続け、チャンスを逃し続ける日々。</p>
+      </div>
+      <div class="pain-item reveal d2">
+        <span class="pain-icon">📋</span>
+        <p class="pain-title">何から始めればいいかわからない</p>
+        <p class="pain-desc">事業計画・資金計画・許認可・業者選定——開業準備の全体像が見えず、相談できる専門家も身近にいない。</p>
+      </div>
+      <div class="pain-item reveal d3">
+        <span class="pain-icon">⚠️</span>
+        <p class="pain-title">失敗のリスクが怖い</p>
+        <p class="pain-desc">経験ゼロからの挑戦。「もし上手くいかなかったら」という不安が、踏み出す勇気を奪い続けます。</p>
+      </div>
+    </div>
+    <div class="pain-quote reveal">
+      <blockquote>
+        「やりたい気持ちはある。でも一歩が怖い。」<br>
+        <span>その正直な気持ちに、BRIDGE CYCLEは正面から向き合います。</span>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SOLUTION ══ -->
+<section id="solution">
+  <div class="sec">
+    <p class="sec-label reveal">解決策</p>
+    <h2 class="sec-h2 reveal">「居抜き承継」で、夢への距離を縮める</h2>
+    <div class="sol-layout">
+      <div class="sol-text">
+        <p class="reveal">BRIDGE CYCLEは、飲食店・小売店の<strong>閉店前に動きます</strong>。まだ設備・内装が残っているうちに、閉店オーナーと次の担い手をつなぐことで、厨房機器・什器・内装を引き継げます。</p>
+        <p class="reveal">スケルトンから始める開業と比べ、初期投資を大幅に圧縮。浮いた資金を運転資金や集客施策に充てられるため、開業後の経営安定性も格段に高まります。</p>
+        <p class="reveal"><strong>自治体との連携</strong>により、物件オーナーへの信用を確保。個人での交渉では得られない後ろ盾が、スムーズなマッチングを実現します。</p>
+        <div class="sol-highlights">
+          <div class="hl-item reveal">
+            <span class="hl-icon">🏪</span>
+            <div>
+              <p class="hl-title">設備・内装をそのまま引き継げる</p>
+              <p class="hl-desc">厨房設備・カウンター・照明など既存資産の承継交渉を専門家がサポート。スクラッチ工事費が不要に。</p>
+            </div>
+          </div>
+          <div class="hl-item reveal d1">
+            <span class="hl-icon">🏛️</span>
+            <div>
+              <p class="hl-title">自治体の信用が後ろ盾になる</p>
+              <p class="hl-desc">地方自治体と連携した仕組みのため、物件オーナーからの信頼を獲得しやすく、交渉がスムーズに進みます。</p>
+            </div>
+          </div>
+          <div class="hl-item reveal d2">
+            <span class="hl-icon">🤝</span>
+            <div>
+              <p class="hl-title">ST1〜ST7の完全伴走支援</p>
+              <p class="hl-desc">診断→マッチング→交渉→計画→契約→開業→フォローまで一貫対応。迷わずゴールまで進めます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sol-visual reveal d2">
+        <div class="cost-card">
+          <p class="cost-card-title">初期費用イメージ比較</p>
+          <div class="cost-bar-wrap">
+            <div class="cost-lbl"><strong>通常の新規開業</strong><span>800〜1,500万円</span></div>
+            <div class="cost-track"><div class="cost-fill normal" id="bar1"></div></div>
+          </div>
+          <div class="cost-bar-wrap">
+            <div class="cost-lbl"><strong>BRIDGE CYCLE活用</strong><span>400〜750万円</span></div>
+            <div class="cost-track"><div class="cost-fill bridge" id="bar2"></div></div>
+          </div>
+          <div class="cost-saving">
+            <span class="cost-saving-n">〜50% OFF</span>
+            <span class="cost-saving-l">初期費用削減の目安（物件・業種による）</span>
+          </div>
+          <p class="cost-note">※物件状況・業種・引き継ぎ内容により異なります。<br>GATE診断であなたの状況を個別に評価します。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FLOW ══ -->
+<section id="flow">
+  <div class="sec">
+    <p class="sec-label reveal" style="color:var(--gold)">How it works</p>
+    <h2 class="sec-h2 reveal">7ステップの開業プロセス</h2>
+    <p class="sec-lead reveal">診断から開業後のフォローまで、BRIDGE CYCLEが一貫して伴走します。</p>
+    <div class="flow-grid reveal">
+      <div class="flow-cell">
+        <span class="flow-cell-num">01</span>
+        <p class="flow-cell-title">GATE診断</p>
+        <p class="flow-cell-desc">6軸でCurr準備度を客観評価。強みと補強点を明確化します。</p>
+        <span class="flow-tag-pill">無料・約20分</span>
+      </div>
+      <div class="flow-cell">
+        <span class="flow-cell-num">02</span>
+        <p class="flow-cell-title">物件マッチング</p>
+        <p class="flow-cell-desc">希望・スキル・資金力をもとに最適な候補物件を提案。1対1の専任対応。</p>
+      </div>
+      <div class="flow-cell">
+        <span class="flow-cell-num">03</span>
+        <p class="flow-cell-title">承継相談</p>
+        <p class="flow-cell-desc">閉店テナントと引き継ぎ条件を協議。設備・在庫の承継資産を確認。</p>
+      </div>
+      <div class="flow-cell">
+        <span class="flow-cell-num">04</span>
+        <p class="flow-cell-title">事業計画策定</p>
+        <p class="flow-cell-desc">認定支援機関として、融資申請対応の事業計画書を一緒に作成。</p>
+        <span class="flow-tag-pill">補助金情報も提供</span>
+      </div>
+      <div class="flow-bottom">
+        <div class="flow-bottom-inner">
+          <div>
+            <span class="flow-cell-num" style="font-size:1.8rem">05</span>
+            <p class="flow-cell-title">物件契約・許認可</p>
+            <p class="flow-cell-desc">管理会社との契約、食品衛生法・消防法などの許認可手続きを漏れなくサポート。</p>
+          </div>
+          <div>
+            <span class="flow-cell-num" style="font-size:1.8rem">06</span>
+            <p class="flow-cell-title">開業・オープン</p>
+            <p class="flow-cell-desc">最終内装確認、SNS・告知戦略のアドバイス。グランドオープンまで伴走。</p>
+          </div>
+          <div>
+            <span class="flow-cell-num" style="font-size:1.8rem">07</span>
+            <p class="flow-cell-title">開業後フォロー</p>
+            <p class="flow-cell-desc">3〜6ヶ月の経営モニタリング。問題の早期発見・改善提案まで一貫対応。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GATE DIAGNOSTIC ══ -->
+<section id="gate">
+  <div class="sec">
+    <p class="sec-label reveal">Diagnosis</p>
+    <h2 class="sec-h2 reveal">GATE診断 — あなたの開業力を測る</h2>
+    <p class="sec-lead reveal">6つの軸・12問で開業準備度を診断。強みと課題を「見える化」し、最適なサポートを提案します。費用は一切かかりません。</p>
+
+    <div class="quiz-wrap reveal">
+      <!-- QUIZ UI -->
+      <div id="quizUI">
+        <div class="quiz-progress" id="quizProgress"></div>
+        <p class="quiz-axis" id="quizAxis"></p>
+        <p class="quiz-question" id="quizQuestion"></p>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-nav">
+          <span class="quiz-count" id="quizCount"></span>
+          <button class="btn-quiz-next" id="quizNextBtn" onclick="quizNext()">次の質問 →</button>
+        </div>
+      </div>
+
+      <!-- RESULT UI -->
+      <div class="quiz-result" id="quizResult">
+        <div class="result-header">
+          <span class="result-score-big" id="resultScore"></span>
+          <span class="result-rank" id="resultRank"></span>
+          <p class="result-comment" id="resultComment"></p>
+        </div>
+        <div class="result-axes" id="resultAxes"></div>
+        <div class="result-cta">
+          <p class="result-cta-h">診断結果をもとに、専門家が個別アドバイス</p>
+          <p class="result-cta-sub">診断結果と一緒にお問い合わせいただくと、あなたの状況に合わせた具体的なアドバイスを無料でご提供します。</p>
+          <button class="btn-result" onclick="scrollToContact()">結果を添えて相談する（無料）</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRUST ══ -->
+<section id="trust">
+  <div class="sec">
+    <p class="sec-label reveal">Why Bridge Cycle</p>
+    <h2 class="sec-h2 reveal">安心して任せられる理由</h2>
+    <div class="trust-grid">
+      <div class="trust-cell reveal">
+        <span class="trust-cell-icon">🏆</span>
+        <span class="trust-cell-n">500<small>社+</small></span>
+        <p class="trust-cell-l">創業・事業承継・廃業を<br>支援してきた実績</p>
+      </div>
+      <div class="trust-cell reveal d1">
+        <span class="trust-cell-icon">📅</span>
+        <span class="trust-cell-n">20<small>年</small></span>
+        <p class="trust-cell-l">中小企業支援の<br>フィールド経験</p>
+      </div>
+      <div class="trust-cell reveal d2">
+        <span class="trust-cell-icon">🏛️</span>
+        <span class="trust-cell-n">1<small>自治体</small></span>
+        <p class="trust-cell-l">専任担当制で<br>競合なしマッチング</p>
+      </div>
+    </div>
+    <div class="trust-badge reveal">
+      <span class="trust-badge-icon">🎖️</span>
+      <div>
+        <p class="trust-badge-title">認定経営革新等支援機関（申請中）</p>
+        <p class="trust-badge-desc">中小企業庁が認定する専門支援機関として、日本政策金融公庫への融資申請・補助金活用もプロフェッショナルがサポートします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="sec">
+    <p class="sec-label reveal">Contact</p>
+    <h2 class="sec-h2 reveal">無料相談・お問い合わせ</h2>
+    <div class="contact-layout">
+      <div class="contact-info reveal">
+        <p class="contact-info-h">まず話してみてください。<br>それだけでいいです。</p>
+        <p class="contact-info-body">
+          「まだ具体的なプランがない」「資金が足りるか不安」「どの業種が向いているかわからない」——どんな状況でも構いません。<br><br>
+          担当コンサルタントが個別に状況を確認し、あなたに合った最初の一手をご提案します。
+        </p>
+        <div class="contact-promises">
+          <div class="promise-item">
+            <span class="promise-icon">✅</span>
+            <p class="promise-text"><strong>強引なセールスは一切ありません</strong><br>相談後に無理な契約を迫ることはありません。</p>
+          </div>
+          <div class="promise-item">
+            <span class="promise-icon">✅</span>
+            <p class="promise-text"><strong>初回相談は完全無料</strong><br>GATE診断の結果共有・個別アドバイスまで無料です。</p>
+          </div>
+          <div class="promise-item">
+            <span class="promise-icon">✅</span>
+            <p class="promise-text"><strong>48時間以内にご連絡</strong><br>営業時間内であれば当日中にご連絡いたします。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap reveal d1">
+        <!-- SUCCESS STATE -->
+        <div class="form-success" id="formSuccess">
+          <span class="form-success-icon">✉️</span>
+          <p class="form-success-h">お問い合わせを受け付けました</p>
+          <p class="form-success-body">
+            ご入力いただいたメールアドレスに確認メールをお送りしました。<br>
+            担当者より48時間以内にご連絡いたします。<br><br>
+            <strong>BRIDGE CYCLE 株式会社</strong>
+          </p>
+        </div>
+
+        <!-- FORM -->
+        <form id="contactForm" novalidate>
+          <!-- 
+            ★ Formspree設定手順：
+            1. https://formspree.io/ で無料登録
+            2. 新規フォームを作成し、通知先メールを設定
+            3. 発行されたエンドポイント（https://formspree.io/f/XXXXXXXX）を
+               下記 action 属性に貼り付けてください
+          -->
+          <input type="hidden" name="_subject" value="【BRIDGE CYCLE LP】新規お問い合わせ">
+          <input type="hidden" name="_next" value="">
+          <input type="hidden" id="gateScoreField" name="GATE診断スコア" value="未診断">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="fname">お名前<span class="req">必須</span></label>
+              <input class="form-input" type="text" id="fname" name="お名前" placeholder="山田 太郎" autocomplete="name">
+              <p class="form-error-msg" id="err-fname">お名前を入力してください</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fkana">フリガナ</label>
+              <input class="form-input" type="text" id="fkana" name="フリガナ" placeholder="ヤマダ タロウ">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="femail">メールアドレス<span class="req">必須</span></label>
+            <input class="form-input" type="email" id="femail" name="メールアドレス" placeholder="your@email.com" autocomplete="email">
+            <p class="form-error-msg" id="err-femail">正しいメールアドレスを入力してください</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="ftel">電話番号</label>
+            <input class="form-input" type="tel" id="ftel" name="電話番号" placeholder="090-0000-0000" autocomplete="tel">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="fbusiness">希望する業種・お店のイメージ</label>
+            <select class="form-select" id="fbusiness" name="希望業種">
+              <option value="">選択してください</option>
+              <option>飲食店（カフェ・喫茶）</option>
+              <option>飲食店（レストラン・食堂）</option>
+              <option>飲食店（居酒屋・バー）</option>
+              <option>テイクアウト・デリバリー専門</option>
+              <option>小売（食品・雑貨）</option>
+              <option>小売（アパレル・雑貨）</option>
+              <option>美容・サロン系</option>
+              <option>その他・未定</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="fbudget">自己資金の目安</label>
+            <select class="form-select" id="fbudget" name="自己資金目安">
+              <option value="">選択してください</option>
+              <option>100万円未満</option>
+              <option>100〜300万円</option>
+              <option>300〜500万円</option>
+              <option>500〜1,000万円</option>
+              <option>1,000万円以上</option>
+              <option>まだわからない</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="fmessage">ご相談内容・開業への想い</label>
+            <textarea class="form-textarea" id="fmessage" name="ご相談内容" placeholder="現在の状況や、開業に向けての想い、疑問点などをご自由にお書きください。どんな内容でも大丈夫です。"></textarea>
+          </div>
+
+          <p class="form-privacy">
+            ご入力いただいた個人情報は、お問い合わせへの回答および当社サービスのご案内にのみ使用します。第三者への提供は行いません。
+          </p>
+
+          <button type="button" class="btn-submit" id="submitBtn" onclick="submitForm()">
+            相談する（無料・返信48時間以内）
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FINAL CTA ══ -->
+<section id="final-cta">
+  <div class="final-inner">
+    <p class="final-sub reveal">Next Step</p>
+    <h2 class="final-h reveal">
+      看板が外される前に、<br>
+      <span>次の灯りが、ともる。</span>
+    </h2>
+    <p class="final-body reveal">
+      あなたが「次の店主」になる準備を、BRIDGE CYCLEが整えます。<br>
+      まずは20分のGATE診断から、最初の一歩を踏み出してください。
+    </p>
+    <div class="final-btns reveal">
+      <a href="#gate" class="btn-final-p">GATE診断を始める（無料）</a>
+      <a href="https://www.bridgecycleco.com/" target="_blank" rel="noopener" class="btn-final-s">公式HPへ</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <a href="#hero" class="footer-logo">Bridge<em>Cycle</em> 株式会社</a>
+  <div class="footer-links">
+    <a href="#pain">こんな方へ</a>
+    <a href="#solution">仕組み</a>
+    <a href="#flow">ステップ</a>
+    <a href="#gate">GATE診断</a>
+    <a href="#contact">お問い合わせ</a>
+    <a href="https://www.bridgecycleco.com/" target="_blank" rel="noopener">公式HP</a>
+  </div>
+  <p class="footer-copy">© 2026 BRIDGE CYCLE 株式会社. All rights reserved.</p>
+</footer>
+
+<!-- ══════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════ -->
+<script>
+/* ── QUIZ DATA ── */
+const QUIZ = [
+  {
+    axis: 'G — Goal（目標・ビジョン）',
+    q: '開きたいお店のイメージはどの程度具体的ですか？',
+    options: [
+      { text: 'コンセプト・ターゲット・メニューまで明確にある', score: 4 },
+      { text: 'おおまかなイメージはある', score: 3 },
+      { text: 'なんとなくやりたい業種がある', score: 2 },
+      { text: 'まだ漠然としている', score: 1 },
+    ]
+  },
+  {
+    axis: 'G — Goal（目標・ビジョン）',
+    q: '5年後の事業規模・将来像を描けていますか？',
+    options: [
+      { text: '売上目標・店舗展開まで具体的に描けている', score: 4 },
+      { text: '1〜2店舗の規模感はある', score: 3 },
+      { text: '単店で安定できればよい', score: 2 },
+      { text: 'まだ先のことは考えられていない', score: 1 },
+    ]
+  },
+  {
+    axis: 'A — Ability（スキル・経験）',
+    q: '希望業種での実務経験はありますか？',
+    options: [
+      { text: '3年以上の実務経験がある', score: 4 },
+      { text: '1〜3年の経験がある', score: 3 },
+      { text: '趣味・副業レベルの経験がある', score: 2 },
+      { text: '未経験だが強い意欲がある', score: 1 },
+    ]
+  },
+  {
+    axis: 'A — Ability（スキル・経験）',
+    q: '経営・マネジメントの知識・経験はありますか？',
+    options: [
+      { text: '管理職・経営者経験がある', score: 4 },
+      { text: '簿記・財務の知識がある', score: 3 },
+      { text: '学習中・勉強したことがある', score: 2 },
+      { text: 'これから学ぶ予定', score: 1 },
+    ]
+  },
+  {
+    axis: 'T — Team（支援体制）',
+    q: '家族・パートナーは開業に対して協力的ですか？',
+    options: [
+      { text: '全面的に賛成・一緒に働く予定', score: 4 },
+      { text: '応援してくれている', score: 3 },
+      { text: 'どちらでもない・まだ話していない', score: 2 },
+      { text: '反対・不安がある', score: 1 },
+    ]
+  },
+  {
+    axis: 'T — Team（支援体制）',
+    q: '開業時に頼れる人材（スタッフ候補・協力者）はいますか？',
+    options: [
+      { text: '具体的な候補者がいる', score: 4 },
+      { text: '当てがある', score: 3 },
+      { text: 'まだ決まっていないが探せる', score: 2 },
+      { text: '一人でやろうと思っている', score: 1 },
+    ]
+  },
+  {
+    axis: 'E — Economy（資金力）',
+    q: '現時点の自己資金はどの程度ありますか？',
+    options: [
+      { text: '500万円以上', score: 4 },
+      { text: '300〜500万円', score: 3 },
+      { text: '100〜300万円', score: 2 },
+      { text: '100万円未満', score: 1 },
+    ]
+  },
+  {
+    axis: 'E — Economy（資金力）',
+    q: '融資・資金調達についての知識・準備はありますか？',
+    options: [
+      { text: '日本政策金融公庫への申請準備ができている', score: 4 },
+      { text: '融資の流れは理解している', score: 3 },
+      { text: '調べ始めたところ', score: 2 },
+      { text: 'まだよくわからない', score: 1 },
+    ]
+  },
+  {
+    axis: 'L — Location（立地適合性）',
+    q: '希望の開業エリアは決まっていますか？',
+    options: [
+      { text: '具体的な商圏・物件候補がある', score: 4 },
+      { text: 'おおよそのエリアは決まっている', score: 3 },
+      { text: 'いくつかの候補エリアがある', score: 2 },
+      { text: 'まだ特に決まっていない', score: 1 },
+    ]
+  },
+  {
+    axis: 'L — Location（立地適合性）',
+    q: '希望エリアの商圏・競合状況を把握していますか？',
+    options: [
+      { text: '競合分析・ターゲット分析を実施済み', score: 4 },
+      { text: '大まかに把握している', score: 3 },
+      { text: '少し調べたことがある', score: 2 },
+      { text: 'まだ調べていない', score: 1 },
+    ]
+  },
+  {
+    axis: 'Ti — Timing（タイミング）',
+    q: '開業を希望する時期はいつ頃ですか？',
+    options: [
+      { text: '6ヶ月以内に開業したい', score: 4 },
+      { text: '6〜12ヶ月以内', score: 3 },
+      { text: '1〜2年以内', score: 2 },
+      { text: 'まだ時期は決まっていない', score: 1 },
+    ]
+  },
+  {
+    axis: 'Ti — Timing（タイミング）',
+    q: '現在の仕事・生活状況から見て、今が動き出すタイミングだと感じますか？',
+    options: [
+      { text: 'はい、今がベストタイミング', score: 4 },
+      { text: 'そう思いつつある', score: 3 },
+      { text: 'もう少し準備してから', score: 2 },
+      { text: 'まだ早いと思っている', score: 1 },
+    ]
+  },
+];
+
+const AXIS_LABELS = ['Goal', 'Ability', 'Team', 'Economy', 'Location', 'Timing'];
+
+let currentQ = 0;
+let answers = Array(QUIZ.length).fill(null);
+let axisScores = [0, 0, 0, 0, 0, 0]; // 2 questions per axis
+
+/* ── INIT ── */
+function initQuiz() {
+  const progress = document.getElementById('quizProgress');
+  progress.innerHTML = QUIZ.map((_, i) =>
+    `<div class="quiz-progress-bar${i === 0 ? ' active' : ''}" id="pb${i}"></div>`
+  ).join('');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = QUIZ[currentQ];
+  document.getElementById('quizAxis').textContent = q.axis;
+  document.getElementById('quizQuestion').textContent = q.q;
+  document.getElementById('quizCount').textContent = `${currentQ + 1} / ${QUIZ.length}`;
+
+  const opts = document.getElementById('quizOptions');
+  const letters = ['A', 'B', 'C', 'D'];
+  opts.innerHTML = q.options.map((o, i) =>
+    `<button class="quiz-option${answers[currentQ] === i ? ' selected' : ''}"
+       onclick="selectOption(${i})" type="button">
+       <span class="quiz-option-letter">${letters[i]}</span>
+       ${o.text}
+     </button>`
+  ).join('');
+
+  const nextBtn = document.getElementById('quizNextBtn');
+  nextBtn.textContent = currentQ === QUIZ.length - 1 ? '診断結果を見る →' : '次の質問 →';
+  nextBtn.className = 'btn-quiz-next' + (answers[currentQ] !== null ? ' ready' : '');
+
+  // Update progress
+  QUIZ.forEach((_, i) => {
+    const bar = document.getElementById(`pb${i}`);
+    if (!bar) return;
+    bar.className = 'quiz-progress-bar' +
+      (i < currentQ || answers[i] !== null && i === currentQ ? ' done' :
+       i === currentQ ? ' active' : '');
+  });
+}
+
+function selectOption(idx) {
+  answers[currentQ] = idx;
+  renderQuestion();
+}
+
+function quizNext() {
+  if (answers[currentQ] === null) return;
+
+  // Record axis score
+  const axisIdx = Math.floor(currentQ / 2);
+  axisScores[axisIdx] += QUIZ[currentQ].options[answers[currentQ]].score;
+
+  // Mark progress bar done
+  const pb = document.getElementById(`pb${currentQ}`);
+  if (pb) pb.className = 'quiz-progress-bar done';
+
+  if (currentQ < QUIZ.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  document.getElementById('quizUI').style.display = 'none';
+  const result = document.getElementById('quizResult');
+  result.classList.add('show');
+
+  const total = axisScores.reduce((a, b) => a + b, 0);
+  const maxTotal = QUIZ.length * 4; // 48
+  const pct = Math.round((total / maxTotal) * 100);
+
+  // Score display
+  document.getElementById('resultScore').innerHTML = `${pct}<small>点</small>`;
+
+  // Rank
+  let rank, rankColor, comment;
+  if (pct >= 80) {
+    rank = '🟢 開業準備レベル：高'; rankColor = '#2D6A4F';
+    comment = '開業に向けた準備が十分に整っています。BRIDGE CYCLEのマッチングサービスを活用し、最適な物件・承継先を見つけましょう。今すぐ動き出せる状態です。';
+  } else if (pct >= 60) {
+    rank = '🟡 開業準備レベル：中'; rankColor = '#8A7040';
+    comment = '基礎的な準備は整っています。いくつかの補強ポイントに集中することで、開業への道が大きく開けます。専門家との個別相談でスピードアップしましょう。';
+  } else if (pct >= 40) {
+    rank = '🟠 開業準備レベル：準備中'; rankColor = '#B85C38';
+    comment = 'やりたい気持ちはある。でもまだ準備が必要な段階です。今の状況を整理し、何から始めるべきかを一緒に考えましょう。一人で抱え込まないでください。';
+  } else {
+    rank = '🔵 開業準備レベル：検討段階'; rankColor = '#1E3350';
+    comment = '「いつかやりたい」という段階にあります。まずはアイデアを言語化するところから。相談することで思考が整理され、次のステップが見えてきます。';
+  }
+
+  const rankEl = document.getElementById('resultRank');
+  rankEl.textContent = rank;
+  rankEl.style.background = rankColor;
+  rankEl.style.color = '#F7F2E8';
+
+  document.getElementById('resultComment').textContent = comment;
+
+  // Axis bars
+  const axesEl = document.getElementById('resultAxes');
+  axesEl.innerHTML = AXIS_LABELS.map((label, i) => {
+    const score = axisScores[i];
+    const pct = Math.round((score / 8) * 100);
+    return `<div class="result-axis-item">
+      <div class="result-axis-label">${label}<span>${score}/8</span></div>
+      <div class="result-axis-track">
+        <div class="result-axis-fill" id="abar${i}" style="width:0%"></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Animate bars
+  setTimeout(() => {
+    AXIS_LABELS.forEach((_, i) => {
+      const el = document.getElementById(`abar${i}`);
+      if (el) el.style.width = Math.round((axisScores[i] / 8) * 100) + '%';
+    });
+  }, 100);
+
+  // Set hidden form field
+  const scoreLabel = `${pct}点 / ${rank.replace(/🟢|🟡|🟠|🔵/,'').trim()} (${AXIS_LABELS.map((l,i)=>l+':'+axisScores[i]).join(', ')})`;
+  document.getElementById('gateScoreField').value = scoreLabel;
+}
+
+function scrollToContact() {
+  document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ── FORM SUBMIT ── */
+async function submitForm() {
+  const btn = document.getElementById('submitBtn');
+  let valid = true;
+
+  // Validate name
+  const fname = document.getElementById('fname');
+  const errName = document.getElementById('err-fname');
+  if (!fname.value.trim()) {
+    fname.classList.add('error'); errName.style.display = 'block'; valid = false;
+  } else {
+    fname.classList.remove('error'); errName.style.display = 'none';
+  }
+
+  // Validate email
+  const femail = document.getElementById('femail');
+  const errEmail = document.getElementById('err-femail');
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRe.test(femail.value.trim())) {
+    femail.classList.add('error'); errEmail.style.display = 'block'; valid = false;
+  } else {
+    femail.classList.remove('error'); errEmail.style.display = 'none';
+  }
+
+  if (!valid) return;
+
+  btn.disabled = true;
+  btn.textContent = '送信中...';
+
+  // ────────────────────────────────────────────
+  // Formspree送信
+  // action属性にFormspreeのエンドポイントを設定している場合はそちらで処理されます。
+  // 下記はJavaScript経由の送信例です。
+  // FORMSPREE_ENDPOINTを実際のURLに置き換えてください。
+  // 例: const ENDPOINT = 'https://formspree.io/f/xyzabcde';
+  // ────────────────────────────────────────────
+  const ENDPOINT = ''; // ← ここにFormspreeのエンドポイントを貼り付けてください
+
+  const form = document.getElementById('contactForm');
+  const data = new FormData(form);
+
+  if (ENDPOINT) {
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        showSuccess();
+      } else {
+        fallbackMailto();
+      }
+    } catch(e) {
+      fallbackMailto();
+    }
+  } else {
+    // Formspreeが未設定の場合はmailtoにフォールバック
+    fallbackMailto();
+  }
+}
+
+function showSuccess() {
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formSuccess').classList.add('show');
+}
+
+function fallbackMailto() {
+  // Formspreeが未設定の場合、mailtoで送信
+  const name  = document.getElementById('fname').value;
+  const email = document.getElementById('femail').value;
+  const msg   = document.getElementById('fmessage').value;
+  const gate  = document.getElementById('gateScoreField').value;
+  const body  = encodeURIComponent(
+    `お名前：${name}\nメール：${email}\n\nGATE診断スコア：${gate}\n\nご相談内容：\n${msg}`
+  );
+  // ★ 送信先メールアドレスをここに設定してください
+  window.location.href = `mailto:info@bridgecycleco.com?subject=${encodeURIComponent('【BRIDGE CYCLE LP】新規お問い合わせ')}&body=${body}`;
+  showSuccess();
+}
+
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ── MOBILE MENU ── */
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+/* ── SCROLL REVEAL ── */
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+/* ── COST BARS ── */
+const bo = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      document.getElementById('bar1').style.width = '88%';
+      document.getElementById('bar2').style.width = '44%';
+    }
+  });
+}, { threshold: 0.5 });
+const b1 = document.getElementById('bar1');
+if (b1) bo.observe(b1.closest('.cost-card'));
+
+/* ── INIT ── */
+initQuiz();
+</script>
+</body>
+</html>
